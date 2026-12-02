@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Nomadller's Tribe",
+    "slug": "nomadllers-tribe",
+    "scheme": "nomadllerstribe",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {"supportsTablet": true, "bundleIdentifier": "com.nomadllerstribe.app"},
+    "android": {"package": "com.nomadllerstribe.app"},
+    "plugins": ["expo-router"],
+    "experiments": {"typedRoutes": true}
+  }
+}
