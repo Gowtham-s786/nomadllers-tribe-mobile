@@ -1,0 +1,2 @@
+import {Text,View} from 'react-native';
+export default function BookingsScreen(){return <View style={{flex:1,backgroundColor:'#F6F7F2',padding:24,justifyContent:'center'}}><Text style={{fontSize:26,fontWeight:'900',color:'#143B2B'}}>Your adventures</Text><Text style={{fontSize:14,lineHeight:22,color:'#68756D',marginTop:12}}>Booking history will appear here after sign-in and secure booking lookup are implemented.</Text></View>}
