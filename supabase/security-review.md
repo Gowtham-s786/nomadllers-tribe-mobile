@@ -10,11 +10,11 @@ Project confirmed by owner: `llsheawoooxjrprlydex`.
 - Admin policies use `is_admin()` for privileged management.
 - Public enquiry submission is explicitly allowed with field-length checks.
 - Direct booking and payment table writes are not granted to anon/authenticated roles.
-- No Supabase Edge Functions are deployed at inspection time.
+- No Supabase Edge Functions were deployed at inspection time. Source for order creation, payment verification and webhook verification has since been committed under `supabase/functions/`, but has not been deployed because Razorpay server secrets are not configured.
 
 ## Existing server-side database functions
 
-- `create_booking_hold(...)` has two overloads. Both are executable by service_role only. The 8-argument overload accepts `p_customer_id` and must only be called by a server function after verifying the caller's JWT. That overload currently does not enforce a future `starts_on` date; add that check in a reviewed migration before production checkout.
+- `create_booking_hold(...)` has two overloads. Both are executable by service_role only. The 8-argument overload accepts `p_customer_id` and must only be called by a server function after verifying the caller's JWT. On 2 Dec 2026, migration `guard_authenticated_booking_holds` was applied: it now rejects a null customer ID and past departures using Asia/Kolkata date handling. Its grants were rechecked: only `service_role` can execute it.
 - `confirm_booking_payment(...)` is executable by service_role only. It checks the booking total, order/payment identifiers, pending status and hold expiry, then confirms the booking and increments booked seats. Call it only after server-side Razorpay signature and payment-state verification.
 - `get_departure_availability(text)` is callable by anon/authenticated and returns aggregate seat availability only. It is SECURITY DEFINER; this is intentional public read behaviour but triggers Supabase linter warnings.
 - `validate_booking_coupon(uuid, integer, text)` is callable by anon/authenticated and returns coupon validity/discount totals, not customer data. It is SECURITY DEFINER and triggers the same linter warning. Final coupon limits are enforced by the booking-hold function.
@@ -33,7 +33,7 @@ Security advisor reports two warning groups (four role/function findings): the t
 
 1. Reconcile website catalogue vs database trip rows; confirm canonical source and import the missing content only after validation.
 2. Populate real future departures, capacities, and pickup points.
-3. Add a date-in-future check to the service-role booking-hold overload.
+3. The future-date and non-null-customer guard is now applied to the service-role booking-hold overload.
 4. Deploy authenticated Edge Functions for hold + Razorpay order creation and payment verification; deploy a separately signature-verified webhook endpoint.
 5. Set Razorpay test credentials as Supabase Function secrets (never in app config or GitHub).
 6. Run RLS, concurrency, duplicate webhook, expired hold, coupon-limit and payment-failure tests.
