@@ -1,5 +1,5 @@
 import { useEffect,useState } from 'react';
-import { ActivityIndicator,Linking,Pressable,ScrollView,Text,View } from 'react-native';
+import { ActivityIndicator,Linking,Pressable,ScrollView,StyleSheet,Text,View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { getTrip } from '@/lib/trips';
 import { supabase } from '@/lib/supabase';
