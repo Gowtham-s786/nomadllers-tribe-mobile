@@ -1,0 +1,2 @@
+import {Text,View} from 'react-native';
+export default function AccountScreen(){return <View style={{flex:1,backgroundColor:'#F6F7F2',padding:24,justifyContent:'center'}}><Text style={{fontSize:26,fontWeight:'900',color:'#143B2B'}}>Welcome to the tribe</Text><Text style={{fontSize:14,lineHeight:22,color:'#68756D',marginTop:12}}>Authentication and profile management are the next integration step.</Text></View>}
