@@ -7,9 +7,25 @@
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "ios": {"supportsTablet": true, "bundleIdentifier": "com.nomadllerstribe.app"},
-    "android": {"package": "com.nomadllerstribe.app"},
-    "plugins": ["expo-router"],
-    "experiments": {"typedRoutes": true}
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nomadllerstribe.app",
+      "infoPlist": {
+        "LSApplicationQueriesSchemes": [
+          "tez",
+          "phonepe",
+          "paytmmp"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.nomadllerstribe.app"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }
