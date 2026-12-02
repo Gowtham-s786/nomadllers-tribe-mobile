@@ -33,10 +33,10 @@ Security advisor reports two warning groups (four role/function findings): the t
 
 1. Reconcile website catalogue vs database trip rows; confirm canonical source and import the missing content only after validation.
 2. Populate real future departures, capacities, and pickup points.
-3. The future-date and non-null-customer guard is now applied to the service-role booking-hold overload.
-4. Deploy authenticated Edge Functions for hold + Razorpay order creation and payment verification; deploy a separately signature-verified webhook endpoint.
-5. Set Razorpay test credentials as Supabase Function secrets (never in app config or GitHub).
-6. Run RLS, concurrency, duplicate webhook, expired hold, coupon-limit and payment-failure tests.
+3. Deploy authenticated Edge Functions for Razorpay order creation and payment verification; deploy a separately signature-verified webhook endpoint.
+4. Set Razorpay test credentials as Supabase Function secrets (never in app config or GitHub).
+5. Run RLS, concurrency, duplicate webhook, expired hold, coupon-limit and payment-failure tests.
+6. Implement and test cancellation/refund reconciliation for captured payments whose seat holds expire.
 7. Run Supabase security and performance advisors again before production.
 
-No database mutation or payment was performed during this review.
+One non-destructive DDL migration was applied to add the booking-hold date/customer guard. No seed departure data, customer data, bookings or payments were created or modified.
